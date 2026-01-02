@@ -1,0 +1,18 @@
+alias: Power outage over
+description: ""
+triggers:
+  - trigger: state
+    entity_id:
+      - sensor.server_ups_status_data
+    to:
+      - OL
+    from:
+      - OB
+conditions: []
+actions:
+  - action: input_boolean.turn_off
+    metadata: {}
+    target:
+      entity_id: input_boolean.power_outage
+    data: {}
+mode: single

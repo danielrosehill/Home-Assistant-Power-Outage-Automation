@@ -1,0 +1,16 @@
+alias: Nymane on when power out
+description: ""
+triggers:
+  - trigger: state
+    entity_id:
+      - binary_sensor.power_outage_detected
+    to:
+      - "on"
+conditions: []
+actions:
+  - action: light.turn_on
+    metadata: {}
+    target:
+      entity_id: light.nymane
+    data: {}
+mode: single

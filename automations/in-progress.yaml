@@ -1,0 +1,16 @@
+alias: Power outage in progress
+description: ""
+triggers:
+  - trigger: state
+    entity_id:
+      - sensor.server_ups_status_data
+    to:
+      - OB
+conditions: []
+actions:
+  - action: input_boolean.turn_on
+    metadata: {}
+    target:
+      entity_id: input_boolean.power_outage
+    data: {}
+mode: single
